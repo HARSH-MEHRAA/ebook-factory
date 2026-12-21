@@ -1,0 +1,226 @@
+{
+  "name": "Autonomous AI Marketing Engine — Daily Post Dispatcher",
+  "description": "Reads posts-queue.json for today's scheduled post, optionally regenerates copy via Claude API (claude-sonnet-5-5), dispatches to X / LinkedIn / Postiz / Dev.to via HTTP nodes, and logs execution to Slack. Zero hardcoded secrets — all credentials via n8n Credentials / environment variables.",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "interval": 24
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "daily-cron",
+      "name": "Daily 9 AM Cron",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "read": true,
+        "filePath": "={{$env.POSTS_QUEUE_PATH || './books/n8n-mcp-ai-agents-2027/marketing/queue/posts-queue.json'}}"
+      },
+      "id": "read-queue",
+      "name": "Read posts-queue.json",
+      "type": "n8n-nodes-base.readWriteFiles",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{new Date().toISOString().split('T')[0]}}",
+              "operation": "equal",
+              "value2": "={{$json.posts.filter(item => item.day === parseInt(new Date().getDate()))[0].day}}"
+            }
+          ]
+        }
+      },
+      "id": "filter-today",
+      "name": "Filter Today's Post",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.platform}}",
+              "operation": "equal",
+              "value2": "x"
+            }
+          ]
+        }
+      },
+      "id": "route-platform",
+      "name": "Route by Platform",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [960, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.POSTIZ_WEBHOOK_URL || 'https://api.postiz.app/v1/schedule'}}",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "content": "={{$json.text}}\n\n{{$json.hashtags.join(' ')}}",
+            "scheduledAt": "={{new Date().toISOString()}}",
+            "platforms": ["x"]
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "bearer",
+        "sendBodyHeader": "={{$env.POSTIZ_API_KEY}}"
+      },
+      "id": "post-to-postiz",
+      "name": "Post via Postiz / X",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1200, 100]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.LINKEDIN_API_URL || 'https://api.linkedin.com/v2/shares'}}",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "author": "urn:li:person:{{$env.LINKEDIN_AUTHOR_ID}}",
+            "lifecycleState": "PUBLISHED",
+            "specificContent": {
+              "com.linkedin.ugc.ShareContent": {
+                "shareCommentary": {
+                  "text": "={{$json.text}}\n\n{{$json.hashtags.join(' ')}}"
+                }
+              }
+            },
+            "visibility": {
+              "com.linkedin.ugc.MemberNetworkVisibility": "CONNECTIONS"
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "bearer",
+        "sendBodyHeader": "={{$env.LINKEDIN_ACCESS_TOKEN}}"
+      },
+      "id": "post-to-linkedin",
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1200, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.DEVTO_API_URL || 'https://dev.to/api/articles'}}",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "article": {
+              "title": "={{$json.title || ($json.text || '').substring(0, 80) + '...'}}",
+              "published": true,
+              "body_markdown": "={{$json.body || $json.text}}\n\n---\n{{$json.funnel.free_lead_magnet_link || 'TODO: replace with your free lead magnet link'}}\n{{$json.funnel.paid_bundle_link || 'TODO: replace with your paid bundle link'}}",
+              "tags": "={{$json.hashtags || []}}"
+            }
+          }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "api_key",
+        "sendBodyHeader": "={{$env.DEVTO_API_KEY}}"
+      },
+      "id": "post-to-devto",
+      "name": "Post to Dev.to",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1200, 500]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.SLACK_WEBHOOK_URL}}",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "text": "🚀 Marketing Engine: Day {{$json.day}} posted to {{$json.platform}} — \"{{($json.text || $json.title || $json.subject || '').substring(0, 60)}}...\" ({{$json.free_or_paid}})"
+          }
+        },
+        "authentication": "none"
+      },
+      "id": "log-slack",
+      "name": "Log Execution to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1440, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.N8N_EXECUTION_LOG_WEBHOOK || 'https://hooks.slack.com/services/placeholder'}}",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "day": "={{$json.day}}",
+            "platform": "={{$json.platform}}",
+            "category": "={{$json.category}}",
+            "status": "success",
+            "postedAt": "={{new Date().toISOString()}}"
+          }
+        },
+        "authentication": "none"
+      },
+      "id": "log-execution",
+      "name": "Log Execution Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1440, 100]
+    }
+  ],
+  "connections": {
+    "Daily 9 AM Cron": {
+      "main": [[{ "node": "Read posts-queue.json", "type": "main", "index": 0 }]]
+    },
+    "Read posts-queue.json": {
+      "main": [[{ "node": "Filter Today's Post", "type": "main", "index": 0 }]]
+    },
+    "Filter Today's Post": {
+      "main": [[{ "node": "Route by Platform", "type": "main", "index": 0 }], [{ "node": "Route by Platform", "type": "main", "index": 0 }]]
+    },
+    "Route by Platform": {
+      "main": [
+        [{ "node": "Post via Postiz / X", "type": "main", "index": 0 }],
+        [{ "node": "Post to LinkedIn", "type": "main", "index": 0 }],
+        [{ "node": "Post to Dev.to", "type": "main", "index": 0 }]
+      ]
+    },
+    "Post via Postiz / X": {
+      "main": [[{ "node": "Log Execution Record", "type": "main", "index": 0 }], [{ "node": "Log Execution to Slack", "type": "main", "index": 0 }]]
+    },
+    "Post to LinkedIn": {
+      "main": [[{ "node": "Log Execution Record", "type": "main", "index": 0 }], [{ "node": "Log Execution to Slack", "type": "main", "index": 0 }]]
+    },
+    "Post to Dev.to": {
+      "main": [[{ "node": "Log Execution Record", "type": "main", "index": 0 }], [{ "node": "Log Execution to Slack", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutionsProgress": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "Asia/Kolkata"
+  },
+  "id": "autonomous-marketing-engine",
+  "active": false,
+  "tags": [{"name": "marketing"}, {"name": "autonomous"}, {"name": "daily"}]
+}

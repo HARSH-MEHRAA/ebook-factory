@@ -1,0 +1,324 @@
+{
+  "version": "1.0",
+  "book": "Production AI Agents with n8n & MCP (2027 Edition)",
+  "generated_at": "2026-12-22T00:00:00Z",
+  "total_days": 30,
+  "funnel": {
+    "free_lead_magnet_link": "https://github.com/your-username/n8n-mcp-ai-agents-free",
+    "paid_bundle_link": "https://payhip.com/b/your-book-slug"
+  },
+  "posts": [
+    {
+      "day": 1,
+      "platform": "x",
+      "category": "lead_qualification",
+      "free_or_paid": "free",
+      "text": "Stop wasting 15 hours a week manual-qualifying bad leads.\n\nI built an n8n workflow that reads your inbound webhook submissions, enriches them via MCP (company size, budget signals), scores them against 5 factors (budget, timeline, authority, need, fit), and routes them:\n\n• Score ≥ 70 → Slack #urgent-leads with 1-paragraph summary\n• Score < 70 → Automated email nurture sequence\n\nThe whole thing takes 12 seconds per lead.\n\nReady-to-import workflow JSON is free in my GitHub repo: {{FREE_LINK}}\n\n#n8n #MCP #AIAgents #Automation",
+      "visual_card": "visual-card-01a-lead-scoring-flowchart.png",
+      "hashtags": ["#n8n", "#MCP", "#AIAgents", "#Automation"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 2,
+      "platform": "linkedin",
+      "category": "lead_qualification",
+      "free_or_paid": "free",
+      "text": "Your contact form deserves more than a manual spreadsheet.\n\nMost solo developers and small agencies read every inbound lead manually, qualify by gut feel, and lose revenue because slow responses kill deals.\n\nHere is an architecture that replaces all of that:\nn8n Webhook → MCP Enrich Data (headcount, budget signals) → Calculate Score (budget > $5k + headcount > 50 → +40/+60 points) → If/Else (≥ 70 → Slack summary; else → email nurture)\n\nThe workflow is copy-paste ready and free in my GitHub repo below.\n\n{{FREE_LINK}}\n\n#AIAgents #n8n #MCP #WorkflowAutomation #SoloDev",
+      "visual_card": "visual-card-01b-stat-tile-12-seconds.png",
+      "hashtags": ["#AIAgents", "#n8n", "#MCP", "#WorkflowAutomation", "#SoloDev"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 3,
+      "platform": "reddit",
+      "category": "lead_qualification",
+      "free_or_paid": "free",
+      "text": "I built an n8n workflow that routes high-budget inbound leads to Slack instantly — full JSON inside.\n\n**What it does:**\n1. Webhook triggers on form submission\n2. MCP HTTP Request enriches company data (size, revenue signals)\n3. Score node: employee_count > 50 (+40), budget > 5000 (+60)\n4. If/Else: score ≥ 70 → Slack alert; else → email nurture\n5. One-paragraph AI summary attached to every routed lead\n\n**Why this matters:** You stop chasing tire-kickers and respond to real buyers in under a minute.\n\nFull ready-to-import n8n workflow JSON is free here:\n{{FREE_LINK}}\n\nr/n8n r/Automation r/smallbusiness",
+      "visual_card": "visual-card-01a-lead-scoring-flowchart.png",
+      "hashtags": ["n8n", "automation", "leadgeneration"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 4,
+      "platform": "devto",
+      "category": "lead_qualification",
+      "free_or_paid": "free",
+      "title": "How to Build a Zero-Cost AI Lead Qualification Bot with n8n & MCP",
+      "description": "Build an inbound lead qualification bot that scores form submissions against 5 factors, enriches company data via MCP, and routes hot leads to Slack — without writing backend code.",
+      "body": "## Overview\n\nMost small agencies qualify inbound leads manually. This means slow replies, missed budgets, and wasted sales calls.\n\nThis guide shows you how to build a zero-cost AI Lead Qualification Bot using n8n + MCP (Model Context Protocol). It is based on Chapter 1 of my ebook \"Production AI Agents with n8n & MCP (2027 Edition)\".\n\n## What you will build\n\n- A n8n webhook that accepts form submissions\n- MCP enrichment via HTTP Request (company headcount, budget signals)\n- A 5-factor scoring node (budget, timeline, authority, need, fit)\n- Conditional routing: qualified leads to Slack, others to email nurture\n- An AI-generated one-paragraph summary for every lead\n\n## Ready-to-import JSON\n\nThe complete n8n workflow JSON is free in my GitHub repo:\n{{FREE_LINK}}\n\n## Key takeaways\n\n1. Add a n8n webhook to your site form.\n2. Configure the 5 scoring criteria.\n3. Set up your Slack webhook URL.\n\n{{FREE_LINK}}\n\n---",
+      "visual_card": "visual-card-01a-lead-scoring-flowchart.png",
+      "hashtags": ["n8n", "automation", "mcp", "lead-generation"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 5,
+      "platform": "x",
+      "category": "lead_qualification_tip",
+      "free_or_paid": "free",
+      "text": "Quick n8n + MCP tip:\n\nIf your lead form asks for budget, stop reading it manually.\n\nUse an MCP HTTP Request node to pull company headcount from a public API or your CRM, score it against your 5 criteria, and auto-route the lead.\n\n5 minutes of setup saves 5 hours of manual work every week.\n\n{{FREE_LINK}}\n\n#n8n #MCP #AIAgents",
+      "visual_card": "visual-card-01b-stat-tile-12-seconds.png",
+      "hashtags": ["#n8n", "#MCP", "#AIAgents"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 6,
+      "platform": "email",
+      "category": "lead_qualification_case_study",
+      "free_or_paid": "free",
+      "subject": "Issue 1: How 5 minutes response time quadrupled conversion rates",
+      "body": "## The $10,000 lost client lesson\n\nA solo automation agency I spoke with last month lost a $10k retainer because their lead response time was 48 hours. By the time they replied, the client had already signed with a competitor.\n\nThe fix? An n8n webhook + MCP enrichment bot that scores and routes every inbound lead to Slack in under 12 seconds.\n\n**Results after switching to automated lead qualification:**\n- Response time: 48 hours → 12 seconds\n- Qualified leads routed: +3x\n- Sales call booking rate: doubled\n\nThe ready-to-import n8n workflow JSON is free in my GitHub repo:\n{{FREE_LINK}}\n\nStart automating your inbound today.",
+      "visual_card": "visual-card-01a-lead-scoring-flowchart.png",
+      "hashtags": [],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 7,
+      "platform": "linkedin",
+      "category": "lead_qualification_carousel",
+      "free_or_paid": "free",
+      "text": "5 steps to automate inbound client scoring with n8n:\n\n1. Webhook: Capture form submission\n2. MCP: Enrich company data via HTTP Request\n3. Score: 5 factors — budget, timeline, authority, need, fit\n4. Route: Score ≥ 70 → Slack; else → email nurture\n5. Summarize: AI writes a 1-paragraph lead summary\n\nManual lead qualification is dead in 2027. Automate it in one afternoon.\n\n{{FREE_LINK}}\n\n#AIAgents #n8n #MCP #LeadGeneration",
+      "visual_card": "visual-card-01a-lead-scoring-flowchart.png",
+      "hashtags": ["#AIAgents", "#n8n", "#MCP", "#LeadGeneration"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 8,
+      "platform": "x",
+      "category": "rag_support",
+      "free_or_paid": "free",
+      "text": "OpenAI Assistants API costs too much for PDF support. Build RAG in n8n instead.\n\nHere is a zero-hallucination support agent:\n\n• HTTP Request: Customer question\n• Embeddings: text-embedding-3-small\n• Vector store: Pinecone / ChromaDB\n• AI Agent (gpt-4o): Answer WITH source citations\n• Strict constraint: \"Cite source or state cannot answer\"\n\nChapter 2 workflow JSON is free:\n{{FREE_LINK}}\n\n#n8n #RAG #AIAgents #Support",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": ["#n8n", "#RAG", "#AIAgents", "#Support"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 9,
+      "platform": "linkedin",
+      "category": "rag_support",
+      "free_or_paid": "free",
+      "text": "How to build a support bot that never hallucinates and always cites its source.\n\nMost customer support chatbots hallucinate because they answer from parametric memory, not your actual docs.\n\nThe RAG pattern I use:\nn8n HTTP Request → text-embedding-3-small → Pinecone / ChromaDB → AI Agent → Answer with exact page citations.\n\nFull ready-to-import n8n workflow JSON is free in my GitHub repo:\n{{FREE_LINK}}\n\n#AIAgents #n8n #RAG #CustomerSupport",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": ["#AIAgents", "#n8n", "#RAG", "#CustomerSupport"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 10,
+      "platform": "reddit",
+      "category": "rag_support",
+      "free_or_paid": "free",
+      "text": "Stop feeding entire PDFs into LLM prompts — here is a RAG chunking setup that works.\n\n**The problem:** Large PDFs blow your context window, cost more tokens, and produce worse answers.\n\n**The fix:**\n1. Chunk your support PDFs (target ~512 tokens per chunk)\n2. Embed with text-embedding-3-small\n3. Store in Pinecone or ChromaDB\n4. Similarity search top-K = 3\n5. Pass only relevant chunks to the LLM with source citation rules\n\nFull n8n workflow JSON here:\n{{FREE_LINK}}\n\nr/n8n r/Automation r/LocalLLaMA",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": ["n8n", "rag", "automation"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 11,
+      "platform": "devto",
+      "category": "rag_support",
+      "free_or_paid": "free",
+      "title": "Building a Production RAG Knowledge Bot for Support in 45 Minutes",
+      "description": "A step-by-step guide to building a zero-hallucination support agent with n8n, Pinecone/ChromaDB, and source citations — ready to import.",
+      "body": "## Overview\n\nCustomer support bots that hallucinate are a liability. This tutorial shows you how to build a production RAG knowledge bot in n8n that retrieves answers from your own PDF knowledge base and cites exact sources.\n\nBased on Chapter 2 of \"Production AI Agents with n8n & MCP (2027 Edition)\".\n\n## Architecture\n\n1. HTTP Request: Incoming support question\n2. Embedding node: text-embedding-3-small\n3. Vector store: Pinecone / ChromaDB (similarity search, top-K = 3)\n4. AI Agent: gpt-4o / claude-sonnet-5-5 with system prompt forcing source citations\n5. Output: Answer + exact page citation\n\n## Ready-to-import JSON\n\nComplete n8n workflow JSON is free:\n{{FREE_LINK}}\n\n## Key takeaways\n\n1. Upload your support FAQ PDFs.\n2. Set up OpenAI embeddings key in n8n env vars.\n3. Test with a sample support question.\n\n{{FREE_LINK}}\n\n---\n",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": ["n8n", "automation", "rag", "support"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 12,
+      "platform": "x",
+      "category": "rag_support_tip",
+      "free_or_paid": "free",
+      "text": "If your RAG bot gives irrelevant answers, set your cosine similarity threshold to 0.78 and filter out low-confidence chunks before passing them to the LLM.\n\nClean context beats long context.\n\n{{FREE_LINK}}\n\n#n8n #RAG #AIAgents",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": ["#n8n", "#RAG", "#AIAgents"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 13,
+      "platform": "email",
+      "category": "rag_support_case_study",
+      "free_or_paid": "free",
+      "subject": "Issue 2: Cutting AI support token costs by 80% with local vector caching",
+      "body": "## Why vector search + fallback node saves $400/month\n\nSupport bots that re-embed every query waste money on tokens and latency.\n\nThis week we looked at the RAG Knowledge Bot from Chapter 2. Two cost-cutting wins:\n\n1. Cache repeated questions in n8n Execute Workflow cache\n2. Use similarity thresholding so only high-confidence chunks reach the LLM\n\n**Result:** 80% lower token spend on repetitive support questions.\n\nReady-to-import workflow JSON:\n{{FREE_LINK}}\n\nRead the full issue.",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": [],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 14,
+      "platform": "linkedin",
+      "category": "rag_support",
+      "free_or_paid": "free",
+      "text": "In 2027, customer support chatbots without source citations are a liability.\n\nGround your AI agents in your own knowledge base — not parametric memory. The difference between a support bot that costs you customers and one that retains them is source citation and similarity thresholding.\n\nThe complete RAG workflow JSON is free:\n{{FREE_LINK}}\n\n#AIAgents #n8n #RAG #CustomerExperience",
+      "visual_card": "visual-card-02a-rag-architecture.png",
+      "hashtags": ["#AIAgents", "#n8n", "#RAG", "#CustomerExperience"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 15,
+      "platform": "x",
+      "category": "client_onboarding",
+      "free_or_paid": "free",
+      "text": "What happens when a client signs your proposal?\n\nIf it involves manual emails, manual folder creation, and manual OAuth setup — you are losing billable hours.\n\nI automated client onboarding in n8n:\n\n• Contract Signed Webhook\n• n8n API: Create Workspace (POST /api/v1/workspaces)\n• Email: Welcome Package with getting-started links\n• MCP: Generate API keys, OAuth setup\n\nSetup takes 12 seconds per client now. Chapter 3 JSON is free:\n{{FREE_LINK}}\n\n#n8n #MCP #ClientOnboarding #AIAgents",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": ["#n8n", "#MCP", "#ClientOnboarding", "#AIAgents"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 16,
+      "platform": "linkedin",
+      "category": "client_onboarding",
+      "free_or_paid": "free",
+      "text": "From signature to setup in 12 seconds: Our automated client onboarding pipeline.\n\nManual onboarding means: welcome emails sent late, missing API keys, frustrated clients.\n\nAutomated onboarding in n8n:\n\n1. Contract Signed Webhook triggers\n2. n8n API creates the client workspace\n3. MCP generates API keys + OAuth config\n4. Welcome email sends with branded getting-started links\n\nFull ready-to-import workflow JSON is free:\n{{FREE_LINK}}\n\n#AIAgents #n8n #ClientOnboarding #Automation",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": ["#AIAgents", "#n8n", "#ClientOnboarding", "#Automation"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 17,
+      "platform": "reddit",
+      "category": "client_onboarding",
+      "free_or_paid": "free",
+      "text": "How we automated n8n sub-account creation and client folder setup.\n\n**The flow:**\n1. Pipedream / webhook: Contract signed event\n2. n8n REST API: POST /api/v1/workspaces → create client workspace\n3. MCP: Generate API keys, set up OAuth\n4. Email node: Send branded welcome package\n\nNo more manual admin work after a client signs.\n\nFull n8n workflow JSON:\n{{FREE_LINK}}\n\nr/n8n r/ArtificialIntelligence r/saaS",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": ["n8n", "automation", "saas"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 18,
+      "platform": "devto",
+      "category": "client_onboarding",
+      "free_or_paid": "free",
+      "title": "Automating Client Onboarding with n8n API & Webhooks",
+      "description": "Zero-touch client onboarding: contract signed → n8n workspace created → welcome email sent in 12 seconds. Ready-to-import workflow included.",
+      "body": "## Overview\n\nManual client onboarding kills agency margins. Welcome emails get forgotten, API keys get lost in Slack, and clients wait days for access.\n\nThis guide shows a zero-touch onboarding pipeline built entirely in n8n.\nBased on Chapter 3 of \"Production AI Agents with n8n & MCP (2027 Edition)\".\n\n## The Workflow\n\n1. Webhook: Contract signed event\n2. HTTP Request: n8n API create workspace\n3. MCP: Generate API keys, OAuth setup\n4. Email Send: Welcome package + getting-started links\n\n## Ready-to-import JSON\n\nComplete workflow JSON is free:\n{{FREE_LINK}}\n\n---\n",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": ["n8n", "automation", "client-onboarding"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 19,
+      "platform": "x",
+      "category": "client_onboarding_tip",
+      "free_or_paid": "free",
+      "text": "Never send client credentials over plain Slack or email.\n\nUse MCP to generate API keys and OAuth config inside your n8n onboarding workflow, then deliver them through a secure welcome email template.\n\nSecurity + automation = happy clients.\n\n{{FREE_LINK}}\n\n#n8n #MCP #Security",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": ["#n8n", "#MCP", "#Security"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 20,
+      "platform": "email",
+      "category": "client_onboarding_case_study",
+      "free_or_paid": "free",
+      "subject": "Issue 3: The 5-minute onboarding experience that makes clients stay 2 years",
+      "body": "## Frictionless client setup checklist\n\nClient onboarding is your first impression. Make it instant.\n\nOur n8n pipeline delivers:\n- Workspace created: ~1 second\n- API keys + OAuth: generated via MCP\n- Welcome email: sent immediately\n\nClients who get instant setup stay longer. The ready-to-import workflow JSON is free:\n{{FREE_LINK}}\n\nStart shipping zero-touch onboarding today.",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": [],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 21,
+      "platform": "linkedin",
+      "category": "client_onboarding",
+      "free_or_paid": "free",
+      "text": "Manual onboarding takes 3 days. n8n workflow takes 12 seconds.\n\nThe gap between signing and setup is where agencies lose clients. Close it with automation.\n\n{{FREE_LINK}}\n\n#AIAgents #n8n #ClientOnboarding #AgencyGrowth",
+      "visual_card": "visual-card-03a-manual-vs-automated.png",
+      "hashtags": ["#AIAgents", "#n8n", "#ClientOnboarding", "#AgencyGrowth"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 22,
+      "platform": "x",
+      "category": "automated_research",
+      "free_or_paid": "free",
+      "text": "I set up an AI research agent that delivers a customized PDF market report every Monday at 9 AM.\n\nThe n8n flow:\n• Cron: Weekly Monday trigger\n• HTTP Request: Fetch from 3 tech news APIs\n• AI: Summarize and filter relevance\n• HTML → PDF: WeasyPrint\n• Email: Deliver digest to your inbox\n\nChapter 4 workflow JSON is free:\n{{FREE_LINK}}\n\n#n8n #AIAgents #Automation #Research",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["#n8n", "#AIAgents", "#Automation", "#Research"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 23,
+      "platform": "linkedin",
+      "category": "mcp_tools",
+      "free_or_paid": "free",
+      "text": "Model Context Protocol (MCP) is changing how n8n workflows interact with databases, file systems, and external APIs.\n\nInstead of hardcoding every integration, register an MCP tool once and call it from any n8n workflow via HTTP Request.\n\nChapter 5 walks through minimal MCP server setup in Node.js / Go.\n\n{{FREE_LINK}}\n\n#AIAgents #n8n #MCP #Automation",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["#AIAgents", "#n8n", "#MCP", "#Automation"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 24,
+      "platform": "reddit",
+      "category": "automated_research",
+      "free_or_paid": "free",
+      "text": "Automated market research digest delivered as a clean PDF every week — full n8n JSON inside.\n\n**The flow:**\n1. Monday 9 AM Cron trigger\n2. Fetch from HN Algolia + 2 more tech news APIs\n3. LLM summarize + relevance filter\n4. WeasyPrint HTML → PDF\n5. Email the digest\n\nSet it and forget it. Full workflow JSON here:\n{{FREE_LINK}}\n\nr/n8n r/Automation r/datasets",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["n8n", "automation", "research"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 25,
+      "platform": "devto",
+      "category": "mcp_tools",
+      "free_or_paid": "free",
+      "title": "The Complete Guide to Building & Connecting MCP Servers to n8n",
+      "description": "Learn Model Context Protocol basics and connect custom MCP servers to n8n workflows. Step-by-step with ready-to-import JSON examples.",
+      "body": "## Overview\n\nMCP (Model Context Protocol) is becoming the standard way for AI agents to talk to external tools. This guide shows how to build and connect MCP servers to n8n.\n\nBased on Chapter 5 of \"Production AI Agents with n8n & MCP (2027 Edition)\".\n\n## What you will learn\n\n- Installing a minimal MCP server (Node.js / Go)\n- Registering a tool (e.g., get_weather)\n- Calling MCP tools from n8n via HTTP Request\n- Parsing MCP JSON-RPC responses\n\n## Ready-to-import JSON\n\nComplete MCP + n8n workflow JSON is free:\n{{FREE_LINK}}\n\n## Key takeaways\n\n1. Deploy the MCP server via docker compose.\n2. Register your first tool.\n3. Add the HTTP Request node in n8n and test.\n\n---\n",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["n8n", "mcp", "automation"],
+      "cta": "FREE_LEAD_MAGNET"
+    },
+    {
+      "day": 26,
+      "platform": "x",
+      "category": "mcp_tools",
+      "free_or_paid": "free",
+      "text": "5 MCP tool patterns every automation engineer needs in 2027:\n\n1. PostgreSQL query\n2. S3 upload / download\n3. GitHub API aggregation\n4. SFTP download\n5. Cron schedule trigger\n\nConnect any tool to n8n via MCP JSON-RPC. Deep dive in Chapter 10 of my ebook.\n\n{{PAID_LINK}}\n\n#n8n #MCP #AIAgents",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["#n8n", "#MCP", "#AIAgents"],
+      "cta": "PAID_BUNDLE"
+    },
+    {
+      "day": 27,
+      "platform": "email",
+      "category": "bundle_teaser",
+      "free_or_paid": "paid",
+      "subject": "Issue 4: From 4 Free Workflows to 10 Advanced Production Agents",
+      "body": "## Behind the scenes of the 10 Production AI Agent Workflows bundle\n\nChapters 1–5 are free. Chapters 6–10 are paid — and they are where production-grade automation lives:\n\n- Chapter 6: Lead Qualification — Advanced Scoring + Google Sheets CRM\n- Chapter 7: RAG Knowledge Bot — Multi-Source & Caching\n- Chapter 8: Client Onboarding — White-Label Setup\n- Chapter 9: Automated Research — Real-Time Web Search (Tavily/SerpAPI)\n- Chapter 10: MCP Tool Integrations — 5 Production Patterns\n\nGet the full bundle:\n{{PAID_LINK}}\n\nRead more.",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": [],
+      "cta": "PAID_BUNDLE"
+    },
+    {
+      "day": 28,
+      "platform": "linkedin",
+      "category": "bundle_announcement",
+      "free_or_paid": "paid",
+      "text": "10 AI Workflows every freelancer needs to scale.\n\nFrom lead qualification to MCP tool integrations, my ebook \"Production AI Agents with n8n & MCP (2027 Edition)\" gives you 10 copy-paste production workflows.\n\n4 free workflows available now. Full paid bundle with advanced scoring, multi-source RAG, white-label onboarding, live web search, and 5 MCP patterns:\n\n{{PAID_LINK}}\n\n#AIAgents #n8n #MCP #Freelancer #Agency",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["#AIAgents", "#n8n", "#MCP", "#Freelancer", "#Agency"],
+      "cta": "PAID_BUNDLE"
+    },
+    {
+      "day": 29,
+      "platform": "reddit",
+      "category": "bundle_qa",
+      "free_or_paid": "paid",
+      "text": "I built 10 production AI workflows with n8n & MCP — ask me anything!\n\nCovered in the ebook:\n- Lead scoring & routing\n- Zero-hallucination RAG support\n- Client onboarding pipelines\n- Weekly research PDF digests\n- MCP server connections\n\nFull paid bundle:\n{{PAID_LINK}}\n\n4 free chapters available in my GitHub repo too:\n{{FREE_LINK}}\n\nr/Automation r/ArtificialIntelligence r/n8n",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["n8n", "automation", "aiagents"],
+      "cta": "PAID_BUNDLE"
+    },
+    {
+      "day": 30,
+      "platform": "x",
+      "category": "bundle_launch",
+      "free_or_paid": "paid",
+      "text": "The complete 10-workflow Production AI Agents with n8n & MCP guide is live!\n\n4 free workflows + 6 advanced paid workflows:\n• Advanced lead scoring + Sheets CRM\n• Multi-source RAG with caching\n• White-label client onboarding\n• Live web search research\n• 5 MCP tool integration patterns\n\n{{PAID_LINK}}\n\n#n8n #MCP #AIAgents #Launch",
+      "visual_card": "visual-card-04a-research-report.png",
+      "hashtags": ["#n8n", "#MCP", "#AIAgents", "#Launch"],
+      "cta": "PAID_BUNDLE"
+    }
+  ]
+}

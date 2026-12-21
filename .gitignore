@@ -1,0 +1,25 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+token.json
+secrets/
+
+# Node / Python / Local Tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+tmp/
+*.tmp
