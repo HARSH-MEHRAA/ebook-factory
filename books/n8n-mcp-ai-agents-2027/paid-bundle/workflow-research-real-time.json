@@ -1,0 +1,117 @@
+{
+  "name": "Automated Research — Real-Time Web Search Integration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "research-realtime",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Trigger Research Report",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "apiKey": "{{ $json.tavilyApiKey }}",
+        "maxResults": 5,
+        "searchDepth": "basic",
+        "includeDomains": [],
+        "excludeDomains": []
+      },
+      "name": "Tavily: Search Web",
+      "type": "n8n-nodes-base.tavily",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.3,
+        "systemMessage": "You are a research analyst. Synthesize the top 5 search results into a concise report (300-500 words). Include source URLs for each fact cited. Structure: 1) Key finding, 2) Supporting evidence with sources, 3) Implication/actionable insight. No filler or fluff.",
+        "userMessage": "Search results:\n{{ $json.searchResults }}\n\nTopic: {{ $json.researchTopic }}\nReport frequency: {{ $json.frequency }} (e.g., weekly, monthly)",
+        "temperature": 0.3
+      },
+      "name": "OpenAI: Synthesize Report",
+      "type": "n8n-nodes-base.openAiApi",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "fromEmail": "research@yourcompany.com",
+        "toEmail": "subscriber@example.com",
+        "subject": "Weekly AI/Automation Research Report — {{ $json.dateRange }}",
+        "htmlBody": "<h2>Weekly Automation & AI Research Report</h2>\n<p><strong>Period:</strong> {{ $json.dateRange }}</p>\n<div>{{ $json.finalReport }}</div>\n<hr>\n<p><em>This report was generated automatically using real-time web search (Tavily API) and AI synthesis. Subscribe for weekly updates.</em></p>"
+      },
+      "name": "Email: Deliver Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "cronExpression": "0 9 * * 1",
+        "timezone": "UTC",
+        "keepOnlyLastExecution": false
+      },
+      "name": "Cron: Every Monday at 9 UTC",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 100]
+    }
+  ],
+  "connections": {
+    "Cron: Every Monday at 9 UTC": {
+      "main": [
+        [
+          {
+            "node": "Webhook: Trigger Research Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Trigger Research Report": {
+      "main": [
+        [
+          {
+            "node": "Tavily: Search Web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily: Search Web": {
+      "main": [
+        [
+          {
+            "node": "OpenAI: Synthesize Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Synthesize Report": {
+      "main": [
+        [
+          {
+            "node": "Email: Deliver Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

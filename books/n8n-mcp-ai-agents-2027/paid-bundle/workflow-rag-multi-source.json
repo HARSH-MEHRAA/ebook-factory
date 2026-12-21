@@ -1,0 +1,134 @@
+{
+  "name": "RAG Knowledge Bot — Multi-Source & Caching",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rag-multi-query",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Receive Multi-Source Query",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "parallelExecution": "sequential",
+        "workflowIds": []
+      },
+      "name": "Execute Workflow: Cache Check",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "embedModel": "text-embedding-3-small",
+        "chunkSize": 500,
+        "chunkOverlap": 50
+      },
+      "name": "OpenAI: Embed Query (Cache Miss)",
+      "type": "n8n-nodes-base.openAiApi",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "vectorStoreName": "knowledge-base-confluence",
+        "similarityTopK": 3
+      },
+      "name": "Confluence: Similarity Search",
+      "type": "n8n-nodes-base.confluence",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.2,
+        "systemMessage": "You are a helpful assistant. Answer using the combined context from all knowledge sources. Prioritize cached results (freshness: last 30 days). If information appears in multiple sources, synthesize and attribute each part. Answer in 3-5 sentences max.",
+        "userMessage": "Context sources:\n- Confluence: {{ $json.confluenceContext }}\n- Notion: {{ $json.notionContext }}\n- PDF Knowledge Base: {{ $json.pdfContext }}\n\nUser question: {{ $json.userQuery }}"
+      },
+      "name": "OpenAI: Synthesize Answer",
+      "type": "n8n-nodes-base.openAiApi",
+      "typeVersion": 1,
+      "position": [250, 700]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@yourcompany.com",
+        "toEmail": "user@example.com",
+        "subject": "Answer to your question",
+        "htmlBody": "<p>Here's what I found across your knowledge sources:</p>\n<p>{{ $json.answer }}</p>\n<hr>\n<p><em>This answer was generated using multi-source RAG with caching. Source attributions: Confluence, Notion, and your PDF knowledge base.</em></p>"
+      },
+      "name": "Email: Send Synthesis",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [500, 750]
+    }
+  ],
+  "connections": {
+    "Webhook: Receive Multi-Source Query": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow: Cache Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow: Cache Check": {
+      "main": [
+        [
+          {
+            "node": "OpenAI: Embed Query (Cache Miss)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Embed Query (Cache Miss)": {
+      "main": [
+        [
+          {
+            "node": "Confluence: Similarity Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confluence: Similarity Search": {
+      "main": [
+        [
+          {
+            "node": "OpenAI: Synthesize Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Synthesize Answer": {
+      "main": [
+        [
+          {
+            "node": "Email: Send Synthesis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

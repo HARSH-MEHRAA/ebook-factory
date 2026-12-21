@@ -1,0 +1,138 @@
+{
+  "name": "MCP Pattern Integration — Database to API Aggregation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mcp-pattern-db-api",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Start MCP Pattern Integration",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/postgres/query",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: Query Customer Database",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/api/call",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: Call External API (Stripe)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/file/write",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: Write Customer Report PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "fromEmail": "reports@yourcompany.com",
+        "toEmail": "client@customer.com",
+        "subject": "Your monthly customer analytics report",
+        "htmlBody": "<h2>Monthly Customer Analytics Report</h2>\n<p>Report generated from your database and external API data.</p>\n<p><strong>Total customers:</strong> {{ $json.totalCustomers }}</p>\n<p><strong>MRR:</strong> ${{ $json.mrr }}</p>\n<p><strong>Top product:</strong> {{ $json.topProductName }}</p>\n<hr>\n<p><em>Report generated via MCP pattern: Database query → External API → PDF report.</em></p>"
+      },
+      "name": "Email: Send Customer Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 750]
+    }
+  ],
+  "connections": {
+    "Webhook: Start MCP Pattern Integration": {
+      "main": [
+        [
+          {
+            "node": "MCP: Query Customer Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Start MCP Pattern Integration": {
+      "main": [
+        [
+          {
+            "node": "MCP: Call External API (Stripe)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Start MCP Pattern Integration": {
+      "main": [
+        [
+          {
+            "node": "MCP: Write Customer Report PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Query Customer Database": {
+      "main": [
+        [
+          {
+            "node": "MCP: Call External API (Stripe)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Call External API (Stripe)": {
+      "main": [
+        [
+          {
+            "node": "MCP: Write Customer Report PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Write Customer Report PDF": {
+      "main": [
+        [
+          {
+            "node": "Email: Send Customer Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

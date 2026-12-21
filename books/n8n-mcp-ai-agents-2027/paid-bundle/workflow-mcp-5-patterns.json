@@ -1,0 +1,192 @@
+{
+  "name": "MCP Tool Integrations — 5 Production Patterns",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mcp-5-patterns",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Invoke MCP Tool Session",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/postgres/query",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: PostgreSQL Query",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/s3/upload",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: S3 File Upload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [450, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/github/repo",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: GitHub API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [700, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/sftp/download",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: SFTP Download",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [850, 500]
+    },
+    {
+      "parameters": {
+        "cronExpression": "0 8 * * 1",
+        "timezone": "UTC",
+        "keepOnlyLastExecution": false
+      },
+      "name": "Cron: Weekly Scheduler",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 700]
+    },
+    {
+      "parameters": {
+        "responseFormat": "combined",
+        "mergeOutput": true
+      },
+      "name": "Set: Merge All MCP Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [500, 750]
+    }
+  ],
+  "connections": {
+    "Webhook: Invoke MCP Tool Session": {
+      "main": [
+        [
+          {
+            "node": "MCP: PostgreSQL Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Invoke MCP Tool Session": {
+      "main": [
+        [
+          {
+            "node": "MCP: S3 File Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Invoke MCP Tool Session": {
+      "main": [
+        [
+          {
+            "node": "MCP: GitHub API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Invoke MCP Tool Session": {
+      "main": [
+        [
+          {
+            "node": "MCP: SFTP Download",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: PostgreSQL Query": {
+      "main": [
+        [
+          {
+            "node": "Set: Merge All MCP Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: S3 File Upload": {
+      "main": [
+        [
+          {
+            "node": "Set: Merge All MCP Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: GitHub API": {
+      "main": [
+        [
+          {
+            "node": "Set: Merge All MCP Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: SFTP Download": {
+      "main": [
+        [
+          {
+            "node": "Set: Merge All MCP Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Merge All MCP Results": {
+      "main": [
+        [
+          {
+            "node": "Cron: Weekly Scheduler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

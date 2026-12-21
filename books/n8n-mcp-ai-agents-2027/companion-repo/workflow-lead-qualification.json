@@ -1,0 +1,165 @@
+{
+  "name": "Lead Qualification Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qualify-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Receive Lead Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "budgetScore",
+              "value": 20
+            },
+            {
+              "name": "timelineScore",
+              "value": 20
+            },
+            {
+              "name": "authorityScore",
+              "value": 20
+            },
+            {
+              "name": "needScore",
+              "value": 20
+            },
+            {
+              "name": "fitScore",
+              "value": 20
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set: Initialize Scores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.budgetScore }}",
+              "operation": "greaterThan",
+              "value2": 15
+            }
+          ],
+          "boolean": [
+            {
+              "value1": "={{ $json.timelineScore }}",
+              "operation": "greaterThan",
+              "value2": 10
+            }
+          ]
+        }
+      },
+      "name": "If: Budget > 15 AND Timeline > 10",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "channel": "{{ $json.slackWebhookUrl }}",
+        "text": "*New qualified lead!*\nCompany: {{ $json.company }}\nScore: {{ $json.budgetScore + $json.timelineScore + $json.authorityScore + $json.needScore + $json.fitScore }}/100\n\n{{ $json.company }} looks like a good fit! Budget: ${{ $json.budget }}, Timeline: {{ $json.timeline }}. Check the full details in your CRM."
+      },
+      "name": "Slack: Notify Team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@yourcompany.com",
+        "toEmail": "sales@yourcompany.com",
+        "subject": "New lead submitted — {{ $json.company }}",
+        "htmlBody": "<h2>New lead submitted</h2>\n<p><strong>Company:</strong> {{ $json.company }}</p>\n<p><strong>Budget:</strong> {{ $json.budget }}</p>\n<p><strong>Timeline:</strong> {{ $json.timeline }}</p>\n<p><strong>Full score:</strong> {{ $json.budgetScore + $json.timelineScore + $json.authorityScore + $json.needScore + $json.fitScore }}/100</p>\n<hr>\n<p><em>This is an automated message from your AI lead qualification bot.</em></p>"
+      },
+      "name": "Email: Notify Sales",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "sheetId": "{{ $json.googleSheetId }}",
+        "range": "Leads!A:E",
+        "values": [
+          "={{ $json.company }}",
+          "={{ $json.contactName }}",
+          "={{ $json.email }}",
+          "={{ $json.budget }}",
+          "={{ $json.timeline }}",
+          "={{ $json.budgetScore + $json.timelineScore + $json.authorityScore + $json.needScore + $json.fitScore }}"
+        ],
+        "operation": "appendRow"
+      },
+      "name": "Google Sheets: Log Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [250, 700]
+    }
+  ],
+  "connections": {
+    "Webhook: Receive Lead Form": {
+      "main": [
+        [
+          {
+            "node": "Set: Initialize Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Initialize Scores": {
+      "main": [
+        [
+          {
+            "node": "If: Budget > 15 AND Timeline > 10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: Budget > 15 AND Timeline > 10": {
+      "main": [
+        [
+          {
+            "node": "Slack: Notify Team",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email: Notify Sales",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheets: Log Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

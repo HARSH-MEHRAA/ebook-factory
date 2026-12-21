@@ -1,0 +1,158 @@
+{
+  "name": "MCP Pattern — File System Sync & Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mcp-pattern-filesync",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Start File Sync Workflow",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/sftp/download",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: Download CSV from SFTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/file/write",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: Write Processed Data to JSON",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3001/tools/s3/upload",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "MCP: Upload Processed JSON to S3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "cronExpression": "0 6 * * *",
+        "timezone": "UTC",
+        "keepOnlyLastExecution": false
+      },
+      "name": "Cron: Daily at 6 UTC",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 700]
+    },
+    {
+      "parameters": {
+        "responseFormat": "summary",
+        "mergeOutput": true
+      },
+      "name": "Set: Workflow Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [500, 750]
+    }
+  ],
+  "connections": {
+    "Webhook: Start File Sync Workflow": {
+      "main": [
+        [
+          {
+            "node": "MCP: Download CSV from SFTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Start File Sync Workflow": {
+      "main": [
+        [
+          {
+            "node": "MCP: Write Processed Data to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Start File Sync Workflow": {
+      "main": [
+        [
+          {
+            "node": "MCP: Upload Processed JSON to S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Download CSV from SFTP": {
+      "main": [
+        [
+          {
+            "node": "MCP: Write Processed Data to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Write Processed Data to JSON": {
+      "main": [
+        [
+          {
+            "node": "MCP: Upload Processed JSON to S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP: Upload Processed JSON to S3": {
+      "main": [
+        [
+          {
+            "node": "Set: Workflow Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Workflow Summary": {
+      "main": [
+        [
+          {
+            "node": "Cron: Daily at 6 UTC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

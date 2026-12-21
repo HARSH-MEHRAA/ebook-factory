@@ -1,0 +1,153 @@
+{
+  "name": "Client Onboarding â€” White-Label Setup",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "onboard-white-label",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: New Client Onboarding Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "domain": "{{ $json.customDomain }}",
+        "action": "create",
+        "type": "subaccount"
+      },
+      "name": "n8n API: Create White-Label Sub-Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "templateId": "onboarding-welcome",
+        "variables": {
+          "clientName": "{{ $json.clientContact }}",
+          "companyName": "{{ $json.companyName }}",
+          "supportEmail": "support@{{ $json.customDomain }}",
+          "onboardingLink": "{{ $json.invitationLink }}"
+        }
+      },
+      "name": "SendGrid: Branded Email Template",
+      "type": "n8n-nodes-base.sendgrid",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "subdomain": "{{ $json.customDomain }}",
+        "action": "addDnsRecord",
+        "recordType": "CNAME",
+        "target": "n8n.yourcompany.com",
+        "ttl": 3600
+      },
+      "name": "DNS: Add CNAME for White-Label",
+      "type": "n8n-nodes-base.dnsMadeEasy",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "fromEmail": "onboarding@{{ $json.customDomain }}",
+        "toEmail": "{{ $json.clientEmail }}",
+        "subject": "You're invited to {{ $json.companyName }}'s n8n workspace",
+        "htmlBody": "<h2>Welcome to {{ $json.companyName }}!</h2>\n<p>Your white-labeled n8n workspace is ready at <strong>{{ $json.customDomain }}</strong>.</p>\n<p>Login credentials have been sent to your email.</p>\n<p>Get started with our pre-built workflow templates:</p>\n<ul>\n<li>Lead qualification automation</li>\n<li>Customer support RAG bot</li>
+Client onboarding checklist</li></ul>\n<hr>\n<p><em>This is a white-labeled onboarding message from your automation agency.</em></p>"
+      },
+      "name": "Email: White-Label Welcome",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "sheetId": "{{ $json.onboardingSheetId }}",
+        "range": "WhiteLabelOnboard!A:I",
+        "values": [
+          "={{ $json.companyName }}",
+          "={{ $json.customDomain }}",
+          "={{ $json.clientEmail }}",
+          "={{ $json.invitationLink }}",
+          "={{ $json.signupDate }}",
+          "={{ $json.status }}",
+          "={{ $json.welcomeEmailSent }}",
+          "={{ $json.customDomainDnsChecked }}",
+          "={{ $json.subAccountCreated }}"
+        ],
+        "operation": "appendRow"
+      },
+      "name": "Google Sheets: Log White-Label Onboarding",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [250, 750]
+    }
+  ],
+  "connections": {
+    "Webhook: New Client Onboarding Request": {
+      "main": [
+        [
+          {
+            "node": "n8n API: Create White-Label Sub-Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n API: Create White-Label Sub-Account": {
+      "main": [
+        [
+          {
+            "node": "SendGrid: Branded Email Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SendGrid: Branded Email Template": {
+      "main": [
+        [
+          {
+            "node": "Email: White-Label Welcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: White-Label Welcome": {
+      "main": [
+        [
+          {
+            "node": "DNS: Add CNAME for White-Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DNS: Add CNAME for White-Label": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Log White-Label Onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

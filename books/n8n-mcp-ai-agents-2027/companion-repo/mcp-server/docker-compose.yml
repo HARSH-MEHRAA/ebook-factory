@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  mcp-server:
+    build: ./src
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./src:/usr/src/app
+    restart: unless-stopped
+
+  # Optional: a simple tool registry UI
+  mcp-ui:
+    image: docker.io/arturseo/mcp-ui:latest
+    ports:
+      - "3002:3002"
+    environment:
+      - MCP_API_URL=http://mcp-server:3001
+    restart: unless-stopped

@@ -1,0 +1,47 @@
+ARCHITECTURE & EXECUTION SPECIFICATION FOR CLAUDE CODE
+Automated Ebook Production Pipeline
+End-to-end blueprint covering high-converting niches, India-to-global distribution rules, open-
+source GitHub toolchains, and quality gates (December 2026).
+1. Recommended Strategy & Niche Selection
+Mass-publishing generic AI books no longer works. Amazon KDP capped new submissions at 2
+titles per format per week in September 2026, and 48.4% of newly released indie Kindle titles
+record zero sales in their first 90 days. Win with fewer, higher-utility books backed by working
+code, templates, or verified study frameworks.
+Track A: Global USD (Highest Margin)
+Niche: Role-specific AI/Dev playbooks or
+narrow non-fiction micro-guides ($9.99–$39).
+Channels: Payhip (5% fee), Amazon KDP
+($2.99–$12.99 at 70%), Apple Books Direct
+(70%).
+Edge: Bundle tested GitHub starter repos,
+prompts, and screenshots.
+Track B: India UPI-First (Fastest Start)
+Niche: 2026 certification/exam prep packs,
+coding interview roadmaps, career kits (₹199–
+₹999).
+Channels: Topmate (₹0 upfront, 10% own-link)
+and Google Play Books (₹0 upfront, Android
+reach).
+Edge: Instant UPI checkout and direct INR
+bank payouts.
+Core Directive for Claude Code
+Automate 100% of research, outlining, chapter drafting, editing, EPUB3/PDF typesetting,
+EPUBCheck validation, and store metadata. Keep final platform uploads manual because
+Amazon KDP and Apple Books provide no public upload API and ban bot-based mass
+publishing. 
+2. Four-Stage Production Architecture
+Run each book as a version-controlled Git repository so Claude Code can draft chapter by
+chapter, verify facts, run automated builds, and fix validation errors in a tight loop.
+Figure 1: Modular Markdown-first ebook workflow orchestrated by Claude Code.
+1. Research
+Firecrawl / Crawl4AI
+GPT Researcher MCP
+Out: research/*.md
+2. Draft & Edit
+Claude Code + Skills
+3-Pass Humanized Edit
+Out: chapters/*.md
+3. Build & Gate
+Pandoc / Typst / Quarto
+EPUBCheck 5.4 JSON
+Out: dist/*.epub + .

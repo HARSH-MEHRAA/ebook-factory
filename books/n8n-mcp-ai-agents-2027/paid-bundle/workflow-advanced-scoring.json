@@ -1,0 +1,178 @@
+{
+  "name": "Lead Qualification Bot — Advanced Scoring",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qualify-lead-advanced",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook: Receive Lead Form (Advanced)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "budgetScore",
+              "value": "={{ $json.budgetValue || 50 }}",
+              "operation": "multiply",
+              "value2": 0.4
+            },
+            {
+              "name": "timelineScore",
+              "value": "={{ $json.timelineValue || 50 }}",
+              "operation": "multiply",
+              "value2": 0.3
+            },
+            {
+              "name": "authorityScore",
+              "value": "={{ $json.authorityValue || 50 }}",
+              "operation": "multiply",
+              "value2": 0.2
+            },
+            {
+              "name": "needScore",
+              "value": "={{ $json.needValue || 50 }}",
+              "operation": "multiply",
+              "value2": 0.1
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set: Calculate Predictive Scores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [250, 500]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.budgetScore }}",
+              "operation": "greaterThan",
+              "value2": 20
+            },
+            {
+              "value1": "={{ $json.timelineScore }}",
+              "operation": "greaterThan",
+              "value2": 15
+            },
+            {
+              "value1": "={{ $json.authorityScore }}",
+              "operation": "greaterThan",
+              "value2": 18
+            }
+          ],
+          "boolean": true
+        }
+      },
+      "name": "If: All Thresholds Met",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 500]
+    },
+    {
+      "parameters": {
+        "sheetId": "{{ $json.googleSheetId }}",
+        "range": "QualifiedLeads!A:H",
+        "values": [
+          "={{ $json.companyName }}",
+          "={{ $json.contactName }}",
+          "={{ $json.email }}",
+          "={{ $json.budget }}",
+          "={{ $json.timeline }}",
+          "={{ $json.budgetScore }}",
+          "={{ $json.timelineScore }}",
+          "={{ $json.authorityScore + $json.needScore }}"
+        ],
+        "operation": "appendRow"
+      },
+      "name": "Google Sheets: Log Qualified Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [250, 700]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@yourcompany.com",
+        "toEmail": "account-management@yourcompany.com",
+        "subject": "Qualified lead: {{ $json.companyName }} (Score: {{ $json.totalScore }})",
+        "htmlBody": "<h2>Qualified lead identified</h2>\n<p><strong>Company:</strong> {{ $json.companyName }}</p>\n<p><strong>Total predictive score:</strong> {{ $json.totalScore }}/100</p>\n<p><strong>Breakdown:</strong> Budget: {{ $json.budgetScore }}, Timeline: {{ $json.timelineScore }}, Authority: {{ $json.authorityScore }}, Need: {{ $json.needScore }}</p>\n<p><strong>Recommended action:</strong> Initiate nurture sequence (3-email sequence with 5-day delays).</p>\n<hr>\n<p><em>This lead met all predictive scoring thresholds. Automated nurture recommended.</em></p>"
+      },
+      "name": "Email: Notify Account Management",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 500]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "url": "https://payhip.com/api/v1/products",
+        "method": "POST",
+        "jsonParameters": true,
+        "options": {}
+      },
+      "name": "HTTP: Enqueue Lead into Payhip Funnel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [750, 700]
+    }
+  ],
+  "connections": {
+    "Webhook: Receive Lead Form (Advanced)": {
+      "main": [
+        [
+          {
+            "node": "Set: Calculate Predictive Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Calculate Predictive Scores": {
+      "main": [
+        [
+          {
+            "node": "If: All Thresholds Met",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: All Thresholds Met": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Log Qualified Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email: Notify Account Management",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP: Enqueue Lead into Payhip Funnel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v2"
+  },
+  "id": "1"
+}

@@ -1,0 +1,273 @@
+
+--- PAGE 1 ---
+ARCHITECTURE & EXECUTION SPECIFICATION FOR CLAUDE CODE
+Automated Ebook Production Pipeline
+End-to-end blueprint covering high-converting niches, India-to-global distribution rules, open-
+source GitHub toolchains, and quality gates (December 2026).
+1. Recommended Strategy & Niche Selection
+Mass-publishing generic AI books no longer works. Amazon KDP capped new submissions at 2
+titles per format per week in September 2026, and 48.4% of newly released indie Kindle titles
+record zero sales in their first 90 days. Win with fewer, higher-utility books backed by working
+code, templates, or verified study frameworks.
+Track A: Global USD (Highest Margin)
+Niche: Role-specific AI/Dev playbooks or
+narrow non-fiction micro-guides ($9.99–$39).
+Channels: Payhip (5% fee), Amazon KDP
+($2.99–$12.99 at 70%), Apple Books Direct
+(70%).
+Edge: Bundle tested GitHub starter repos,
+prompts, and screenshots.
+Track B: India UPI-First (Fastest Start)
+Niche: 2026 certification/exam prep packs,
+coding interview roadmaps, career kits (₹199–
+₹999).
+Channels: Topmate (₹0 upfront, 10% own-link)
+and Google Play Books (₹0 upfront, Android
+reach).
+Edge: Instant UPI checkout and direct INR
+bank payouts.
+Core Directive for Claude Code
+Automate 100% of research, outlining, chapter drafting, editing, EPUB3/PDF typesetting,
+EPUBCheck validation, and store metadata. Keep final platform uploads manual because
+Amazon KDP and Apple Books provide no public upload API and ban bot-based mass
+publishing. 
+2. Four-Stage Production Architecture
+Run each book as a version-controlled Git repository so Claude Code can draft chapter by
+chapter, verify facts, run automated builds, and fix validation errors in a tight loop.
+Figure 1: Modular Markdown-first ebook workflow orchestrated by Claude Code.
+1. Research
+Firecrawl / Crawl4AI
+GPT Researcher MCP
+Out: research/*.md
+2. Draft & Edit
+Claude Code + Skills
+3-Pass Humanized Edit
+Out: chapters/*.md
+3. Build & Gate
+Pandoc / Typst / Quarto
+EPUBCheck 5.4 JSON
+Out: dist/*.epub + .pdf
+4. Ship (Manual)
+Cover + SEO Metadata
+KDP / Payhip / Topmate
+Zero Ban Risk
+--- PAGE 2 ---
+3. Verified Open-Source GitHub Stack
+Install only actively maintained repositories. Avoid stale Pandoc 1.x/KindleGen repos (such as 
+barretlee/kindleBookMaker  or loftkun/markdown-to-ebook ) and marketing-only wrappers
+( Renanan19/drafttodone ).
+Stage Repository Role in Pipeline Claude Code
+Integration
+Research firecrawl/firecrawl Scrapes competitor pages and
+docs into clean Markdown
+(1,000 free credits/mo).
+Official Claude
+plugin & MCP
+server.
+Research unclecode/crawl4AI 100% free self-hosted Python
+async crawler for bulk niche
+research.
+Run locally via CLI
+into research/ .
+Research assafelovic/gpt-
+researcher & gptr-mcp
+Multi-agent cited research briefs
+(2,000–6,000 words); use
+standard mode (~$0.08/run).
+Install as Claude
+Skill or MCP tool.
+Publishing
+Rules
+arturseo-geo/ebook-
+publishing-skill
+Markdown skill bundle covering
+KDP/Apple/Kobo specs, cover
+DPI, metadata SEO, and launch.
+Clone
+straight
+into .claude/
+skills/ .
+Fiction / Flow danjdewhurst/story-
+skills
+25 agent skills for story bible,
+continuity checks, GitHub
+Actions, and EPUB output.
+Native Claude Code
+marketplace plugin.
+EPUB3 Build jgm/pandoc (v3.15) Gold-standard Markdown to
+reflowable EPUB3 compiler with
+Lua filters and YAML metadata.
+Invoked via 
+build.ps1  or
+Makefile.
+PDF Interior typst/typst (v0.15.1) & 
+Kozea/WeasyPrint
+Fast print-ready PDFs (Typst
+compiles in milliseconds;
+WeasyPrint renders HTML/CSS
+workbooks).
+Rapid Claude Code
+edit-compile loop.
+Tech Books quarto-dev/quarto-cli Single _quarto.yml  builds
+HTML, EPUB, and PDF for code/
+data books via GitHub Actions.
+Claude edits .qmd ;
+runs quarto
+render .
+QA Gate w3c/epubcheck (v5.4.0) Mandatory W3C EPUB3
+conformance validator required
+for Apple Books and KDP
+stability.
+Run --json  so
+Claude auto-fixes
+errors.
+Claude Code Ebook Automation Blueprint (Dec 2026) Page 2 of 5
+--- PAGE 3 ---
+4. Project Folder Structure & CLAUDE.md Spec
+Initialize every book inside this standard directory layout so Claude Code stays organized and
+avoids context bloat across long manuscripts.
+ebook-factory/
+├── CLAUDE.md               # Writing rules, build commands & QA gates
+├── STARRED_REPOS.md        # Auto-generated index of starred GitHub repos
+├── .claude/skills/         # ebook-publishing-skill & custom skills
+├── repos/                  # Cloned open-source GitHub tools
+├── books/
+│   └── <book-slug>/
+│       ├── metadata.yaml   # Title, author, rights & accessibility tags
+│       ├── outline.md      # Approved chapter-by-chapter TOC
+│       ├── research/       # Cited briefs from Firecrawl / Crawl4AI
+│       ├── chapters/       # 01-intro.md, 02-core.md (1 chapter/file)
+│       ├── assets/         # cover.jpg (2560x1600 @ 300 DPI), SVGs
+│       └── dist/           # book.epub, book.pdf, epubcheck.json
+└── scripts/
+    └── build-book.ps1      # Runs Pandoc/Typst + EPUBCheck validation
+Key Rules to Paste into CLAUDE.md
+Chapter-by-chapter drafting: Never write the entire book in one prompt. Draft one chapter
+per pass against outline.md  and research/  to keep voice consistent and cut token spend.
+Three-pass editing loop: Pass 1 drafts concrete steps and worked examples; Pass 2 strips
+AI cliches, filler transitions, and repetition; Pass 3 verifies every command, URL, figure, and
+code block.
+File size discipline: Keep KDP EPUBs under 2–3 MB by compressing images (Amazon
+deducts $0.15/MB or ₹7/MB on 70% royalty tiers).
+Automated QA gate: Every build must run pandoc  to EPUB3, validate with epubcheck --
+json , and resolve all errors to zero before marking a book ready to ship.
+EU Accessibility compliance: Include EPUB 3 semantic headings, image alt text, and 
+schema.org  accessibility metadata (required for EU sales under the European Accessibility
+Act).
+• 
+• 
+• 
+• 
+• 
+Claude Code Ebook Automation Blueprint (Dec 2026) Page 3 of 5
+--- PAGE 4 ---
+5. Platform Fees, Payouts & Policy Guardrails (India)
+Match each finished book to platforms where your payout rails and AI compliance rules align
+cleanly from India.
+Platform Cost & Royalty India Payout & Tax AI & Operational Rules
+Amazon KDP $0 upfront; 70%
+($2.99–$12.99 US /
+₹99–₹599 IN) minus
+delivery fee.
+INR bank deposit; file 
+W-8BEN (PAN) to cut
+US tax 30% to 15%.
+Must disclose AI-generated
+text/covers (even if edited).
+Cap: 2 titles/format/week.
+India 70% requires KDP Select.
+Google Play
+Books
+$0 upfront; 70% in
+60+ countries (52% in
+India/APAC).
+Direct USD wire to
+Indian bank; Google
+handles 18% India
+GST.
+Accepts EPUB & PDF; bans
+gibberish or repetitive text.
+Strong Android reach in India.
+Apple Books
+Direct
+$0 upfront; flat 70%
+at any price, zero
+delivery fee.
+EFT ($40 min);
+requires W-8BEN.
+Works on Windows
+web portal.
+Strict EPUBCheck validation.
+Requires public "AI Generated
+by" credit if AI-written.
+Payhip (Free) $0/mo + 5% fee +
+payment gateway.
+Razorpay/PayU (UPI)
++ PayPal global.
+Handles EU/UK/US/CA
+tax.
+Best free direct storefront for
+PDF/EPUB + code bundles. No
+subscriptions from India
+(Stripe invite-only).
+Topmate ₹0 upfront; 10% own-
+link (+2% INR fee),
+20% marketplace.
+Direct INR bank payout
+in 0–2 days; supports
+UPI/cards.
+Top zero-cost India starter for
+exam notes, roadmaps, career
+kits, and AI playbooks.
+Draft2Digital $20 one-time
+activation; ~60% net
+(75% on Smashwords
+≥$2.99).
+Intl Direct Deposit /
+Payoneer / PayPal;
+W-8BEN required.
+Unlocks Barnes & Noble
+(blocked direct in India) and
+libraries. Rejects unedited
+pure AI text.
+Platforms to Avoid Starting On (Dec 2026)
+Lemon Squeezy closed to new sign-ups on Nov 16, 2026 and shuts down March 31, 2027
+(use Payhip or Dodo Payments instead). Etsy India requires a regular GSTIN, blocks
+domestic Indian buyers, and bans AI-generated how-to guides and prompt bundles. 
+6. First-Book Kickoff Checklist for Claude Code
+Audit imported repos: Read STARRED_REPOS.md  and map which cloned repos handle
+scraping, drafting, formatting, or validation.
+1. 
+Claude Code Ebook Automation Blueprint (Dec 2026) Page 4 of 5
+--- PAGE 5 ---
+Lock one narrow topic: Define target reader, single urgent problem, 8–10 chapter outline,
+and 1 downloadable bonus asset (starter repo, checklist, or template).
+Build cited briefs: Run Firecrawl or Crawl4AI into research/  and verify all 2026 facts before
+writing Chapter 1.
+Draft & build continuously: Write chapters in chapters/ , compile via Pandoc (EPUB3) and
+Typst/WeasyPrint (PDF), and pass epubcheck --json  with 0 errors.
+Package for upload: Generate 2560×1600 px cover art, store blurb, 7 KDP backend
+keywords, and category picks; then upload manually.
+Primary Sources
+Amazon KDP Pricing & Content Rules: https://kdp.amazon.com/help/topic/G200634500 and https://
+kdp.amazon.com/help/topic/G200672390
+KDP Title Creation Limits Update (Sep 2026): https://www.kdpcommunity.com/s/article/KDP-Title-Creation-
+Limits-Update?forum=KDP%20Forum
+Google Play Books, Apple Books & Draft2Digital: https://support.google.com/books/partner/answer/
+9331459?hl=en, https://authors.apple.com/publish, https://draft2digital.com/blog/understanding-d2ds-
+activation-and-maintenance-fees/
+Payhip, Topmate & Lemon Squeezy Shutdown: https://www.inkfluenceai.com/blog/payhip-review-2026, 
+https://topmate.io/fees, https://docs.lemonsqueezy.com/migration
+Open-Source Toolchain: https://github.com/firecrawl/firecrawl, https://github.com/unclecode/crawl4AI, 
+https://github.com/assafelovic/gpt-researcher, https://github.com/arturseo-geo/ebook-publishing-skill, 
+https://github.com/jgm/pandoc, https://github.com/typst/typst, https://github.com/w3c/epubcheck
+2. 
+3. 
+4. 
+5. 
+• 
+• 
+• 
+• 
+• 
+Claude Code Ebook Automation Blueprint (Dec 2026) Page 5 of 5

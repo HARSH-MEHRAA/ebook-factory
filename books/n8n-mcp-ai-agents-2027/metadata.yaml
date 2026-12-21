@@ -1,0 +1,46 @@
+title: "Production AI Agents with n8n & MCP (2027 Edition): Build, Deploy & Monetize 10 Real-World Business Workflows"
+subtitle: "Copy-paste AI agent workflows for solo devs, freelancers, and automation agencies"
+author: "<Your Name or Imprint>"
+publisher: "Self-published"
+date: "2026"
+language: "en"
+rights: "Copyright © 2026. All rights reserved."
+description: |
+  A practical guide to building, deploying, and monetizing 10 real-world AI agent workflows
+  using n8n and MCP (Model Context Protocol). Designed for solo developers, freelancers,
+  and small automation agency builders who want copy-paste workflows for lead qualification,
+  RAG knowledge bots, client onboarding, automated research/reporting, and MCP tool
+  integrations — without enterprise bloat.
+subjects: ["Artificial Intelligence", "Automation", "n8n", "MCP", "Workflow", "AI Agents"]
+keywords:
+  - "n8n AI agents"
+  - "MCP workflow automation"
+  - "AI agent deployment"
+  - "n8n MCP integration"
+  - "automation for freelancers"
+  - "RAG knowledge bot"
+  - "client onboarding AI"
+  - "AI research reporting"
+  - "solo developer AI"
+  - "small automation agency"
+identifier: "id_n8n-mcp-ai-agents-2027"
+media-type: "application/epub+xml"
+linear: "no"
+# EPUB 3 accessibility metadata (schema.org) — required for EU sales
+accessibility:
+  type: "http://schema.org/Book"
+  accessibilityHazard: ["http://schema.org/NoHazard"]
+  accessibilitySummary: |
+    Structured markdown with semantic headings, alt text on all figures and code blocks,
+    accessible code examples with syntax highlighting, and navigation via EPUB nav and NCX.
+    All commands verified runnable on Windows PowerShell / Git Bash. Workflow JSONs
+    include full import instructions for n8n.
+  accessMode: ["reading", "visual"]
+  accessModeSufficient: ["reading+visual"]
+  # Image alt-text coverage: ensure every figure has alt= in markdown
+cover-image: "cover.jpg"
+# File-size control
+target-epub-size-mb: 3
+target-pdf-size-mb: 2
+kdp-price-tier: "70"   # $2.99-$9.99 for 70% royalty; or $12.99 at 70% (non-select)
+kdp-select: "no"      # Do NOT enroll — keep wide distribution for Payhip/Topmate

@@ -1,0 +1,29 @@
+title: "<Book Title>"
+subtitle: "<Subtitle or Tagline>"
+author: "<Author Name>"
+publisher: "<Imprint Name>"
+date: "2026"
+language: "en"
+ rights: "Copyright © 2026 Author Name. All rights reserved."
+description: "<Short book description — 1–2 sentences who this is for + what they'll get>"
+subjects: ["<Category/Genre>"]
+keywords:
+  - "<long-tail phrase 1>"
+  - "<long-tail phrase 2>"
+  - "<long-tail phrase 3>"
+# Pandoc metadata (used by --epub-metadata or YAML title block)
+identifier: "id_<book-slug>"
+media-type: "application/epub+xml"
+linear: "no"
+# EPUB 3 accessibility metadata (schema.org)
+accessibility:
+  type: "http://schema.org/Book"
+  accessibilityHazard: ["http://schema.org/NoHazard"]
+  accessibilitySummary: "Structured markdown with semantic headings, alt text on images, and accessible code blocks."
+  accessMode: ["reading", "visual"]
+  accessModeSufficient: ["reading+visual"]
+  # Image alt-text coverage: ensure every figure has alt= in markdown
+cover-image: "cover.jpg"
+# File-size control
+target-epub-size-mb: 3
+target-pdf-size-mb: 2
